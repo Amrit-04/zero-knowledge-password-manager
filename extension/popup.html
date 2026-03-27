@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VaultLock</title>
+    <script src="vendor/argon2-bundled.min.js"></script>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section id="auth-view">
+        <h1>VaultLock</h1>
+        <p>Authenticate to sync your encrypted vault.</p>
+        <form id="auth-form">
+          <input id="email" type="email" placeholder="Email" required />
+          <input id="login-password" type="password" placeholder="Login password" minlength="12" required />
+          <button type="submit">Login</button>
+        </form>
+      </section>
+
+      <section id="unlock-view" class="hidden">
+        <h1>Unlock vault</h1>
+        <p>Master password derives the local key and never leaves the extension.</p>
+        <form id="unlock-form">
+          <input id="master-password" type="password" placeholder="Master password" minlength="12" required />
+          <button type="submit">Unlock</button>
+        </form>
+      </section>
+
+      <section id="vault-view" class="hidden">
+        <div class="row">
+          <h1>Ready</h1>
+          <button id="lock-button" class="secondary" type="button">Lock</button>
+        </div>
+        <p id="vault-status">Autofill is active for this session.</p>
+        <button id="sync-button" class="secondary" type="button">Sync vault</button>
+      </section>
+
+      <p id="message"></p>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

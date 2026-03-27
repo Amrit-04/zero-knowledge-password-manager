@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/password-manager/vault.schema.json",
+  "title": "EncryptedVaultPayload",
+  "type": "object",
+  "required": ["version", "kdf", "encryption", "updatedAt"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "kdf": {
+      "type": "object",
+      "required": ["algorithm", "salt", "memoryCost", "timeCost", "parallelism", "length"],
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "const": "argon2id"
+        },
+        "salt": {
+          "type": "string"
+        },
+        "memoryCost": {
+          "type": "integer",
+          "minimum": 8192
+        },
+        "timeCost": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parallelism": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "length": {
+          "type": "integer",
+          "const": 32
+        }
+      },
+      "additionalProperties": false
+    },
+    "encryption": {
+      "type": "object",
+      "required": ["algorithm", "nonce", "ciphertext"],
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "const": "AES-256-GCM"
+        },
+        "nonce": {
+          "type": "string"
+        },
+        "ciphertext": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

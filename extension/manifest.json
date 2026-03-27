@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "VaultLock Password Manager",
+  "version": "1.0.0",
+  "description": "Zero-knowledge password manager browser extension",
+  "permissions": ["storage", "tabs", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>", "http://localhost:8000/*"],
+  "action": {
+    "default_title": "VaultLock",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
