@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a defect, regression, or security-safe functional bug
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+        Do not include plaintext passwords, master passwords, tokens, or other secrets.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the bug and the expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Provide the shortest reproducible sequence you can.
+      placeholder: |
+        1. Start the app with ...
+        2. Log in as ...
+        3. Open ...
+        4. Observe ...
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Affected area
+      options:
+        - Backend API
+        - Frontend web app
+        - Browser extension
+        - Shared crypto format
+        - Docker/dev environment
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, browser, extension version, Python/Node versions, and deployment details if relevant.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or screenshots
+      description: Sanitize all output first. Do not include secrets.

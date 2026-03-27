@@ -1,5 +1,8 @@
 # Zero-Knowledge Password Manager
 
+[![CI](https://github.com/Amrit-04/zero-knowledge-password-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/Amrit-04/zero-knowledge-password-manager/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
+
 Production-grade open-source password manager with a zero-knowledge architecture:
 
 - Client-side encryption and decryption only
@@ -7,6 +10,15 @@ Production-grade open-source password manager with a zero-knowledge architecture
 - React web app
 - Chrome extension (Manifest v3)
 - Shared crypto contract for browser and backend interoperability
+
+## Highlights
+
+- Zero-knowledge vault sync with client-side-only encryption and decryption
+- Argon2id-derived vault key and AES-256-GCM vault encryption
+- FastAPI backend with JWT auth and encrypted blob persistence only
+- React web app for register, login, unlock, add, edit, delete, and sync
+- Chrome extension for login capture and autofill
+- Docker Compose development stack
 
 ## Project Structure
 
@@ -63,6 +75,11 @@ Services:
 ## Environment
 
 Backend environment variables are defined in `backend/.env.example`.
+
+## Contributing and Security
+
+- Contribution guide: [CONTRIBUTING.md](./CONTRIBUTING.md)
+- Security reporting policy: [SECURITY.md](./SECURITY.md)
 
 ## Local Development
 
@@ -141,3 +158,9 @@ The vault is encrypted as a single JSON blob and stored as:
 ## Testing
 
 This repository includes runnable application code and basic sanity checks can be performed by starting the stack and exercising registration, login, save, sync, unlock, and autofill flows manually.
+
+CI currently verifies:
+
+- backend dependency install and Python compile/import checks
+- frontend dependency install and production build
+- extension manifest sanity checks
